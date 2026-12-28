@@ -11,7 +11,7 @@
     body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
     header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #2a2f3a; }
     h1 { margin: 0; font-size: 1.15rem; }
-    header p { margin: 4px 0 0; color: #a3a9b8; font-size: .9rem; }
+    header p { margin: 0; color: #a3a9b8; font-size: .9rem; }
     a { color: #b4c3ff; }
     main { width: min(100%, 920px); margin: 0 auto; padding: 20px; flex: 1; }
     section { margin-bottom: 18px; padding: 18px; border: 1px solid #2a2f3a; border-radius: 14px; background: #171b25; }
@@ -64,6 +64,25 @@
       <div id="buy-widget" class="widget">The buy widget loads after thirdweb setup.</div>
     </section>
 
+    <section aria-labelledby="embed-title">
+      <h2 id="embed-title">Thirdweb supported site · embed or link</h2>
+      <p class="note">Open or embed another thirdweb-supported site with the same public client ID. The target site must support the thirdweb connected-wallet ecosystem and allow cross-site embedding.</p>
+      <form id="embed-form">
+        <div class="fields">
+          <label>Supported site URL
+            <input id="supported-url" type="url" value="https://thirdweb.com" required>
+          </label>
+          <label>Ecosystem ID
+            <input id="ecosystem-id" value="ecosystem.thirdweb" required>
+          </label>
+        </div>
+        <button type="button" id="embed-site" class="secondary">Embed site</button>
+        <button type="button" id="link-site" class="secondary">Open with wallet parameters</button>
+      </form>
+      <p id="embed-status" class="status" role="status" aria-live="polite"></p>
+      <iframe id="supported-frame" title="Thirdweb-supported site" hidden loading="lazy" allow="clipboard-read; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </section>
+
     <section aria-labelledby="swapped-title">
       <h2 id="swapped-title">Alternate on-ramp · Swapped.com</h2>
       <p class="note">Use only your Swapped.com publishable API key. It is sent to the provider as part of the widget URL. Do not enter a signing secret; any required signature must be produced by a private backend.</p>
@@ -90,7 +109,7 @@
 
     <section aria-labelledby="docs-title">
       <h2 id="docs-title">Thirdweb references</h2>
-      <p class="note"><a href="https://portal.thirdweb.com/payments/buy-widget" target="_blank" rel="noopener noreferrer">BuyWidget docs</a> · <a href="https://portal.thirdweb.com/react/v5/components/TransactionWidget" target="_blank" rel="noopener noreferrer">TransactionWidget docs</a> · <a href="https://portal.thirdweb.com/react/v5/components/BridgeWidget" target="_blank" rel="noopener noreferrer">BridgeWidget docs</a> · <a href="https://portal.thirdweb.com/react/v5/components/SwapWidget" target="_blank" rel="noopener noreferrer">SwapWidget docs</a></p>
+      <p class="note"><a href="https://portal.thirdweb.com/payments/buy-widget" target="_blank" rel="noopener noreferrer">BuyWidget</a> · <a href="https://portal.thirdweb.com/react/v5/components/TransactionWidget" target="_blank" rel="noopener noreferrer">TransactionWidget</a> · <a href="https://portal.thirdweb.com/react/v5/components/SiteEmbed" target="_blank" rel="noopener noreferrer">SiteEmbed</a> · <a href="https://portal.thirdweb.com/react/v5/components/SiteLink" target="_blank" rel="noopener noreferrer">SiteLink</a> · <a href="https://portal.thirdweb.com/react/v5/components/TransactionButton" target="_blank" rel="noopener noreferrer">TransactionButton</a> · <a href="https://portal.thirdweb.com/react/v5/components/PayEmbed" target="_blank" rel="noopener noreferrer">PayEmbed</a> · <a href="https://portal.thirdweb.com/react/v5/components/WalletProvider" target="_blank" rel="noopener noreferrer">WalletProvider</a> · <a href="https://portal.thirdweb.com/react/v5/components/ChainProvider" target="_blank" rel="noopener noreferrer">ChainProvider</a></p>
     </section>
   </main>
   <script type="module">
@@ -137,7 +156,6 @@
         transactionRoot.render(React.createElement(widgets.TransactionWidget, {
           client,
           transaction,
-          amount,
           title: "Pay on Base"
         }));
         const buyRoot = ReactDOM.createRoot(document.getElementById("buy-widget"));
@@ -156,28 +174,43 @@
       }
     });
 
+    function supportedUrl() {
+      const raw = document.getElementById("supported-url").value.trim();
+      const ecosystem = document.getElementById("ecosystem-id").value.trim();
+      const clientId = document.getElementById("client-id").value.trim();
+      const url = new URL(raw);
+      if (!/^https?:$/.test(url.protocol)) throw new Error("Only HTTP(S) URLs are supported.");
+      if (ecosystem) url.searchParams.set("ecosystem", ecosystem);
+      if (clientId) url.searchParams.set("clientId", clientId);
+      return url;
+    }
+
+    document.getElementById("embed-site").addEventListener("click", () => {
+      const statusNode = document.getElementById("embed-status");
+      try {
+        const url = supportedUrl();
+        const frame = document.getElementById("supported-frame");
+        frame.src = url.toString();
+        frame.hidden = false;
+        statusNode.textContent = "Supported site embedded. Its wallet connection is independent and must permit frame embedding.";
+      } catch (error) {
+        statusNode.textContent = error.message;
+      }
+    });
+
+    document.getElementById("link-site").addEventListener("click", () => {
+      const statusNode = document.getElementById("embed-status");
+      try {
+        const url = supportedUrl();
+        window.open(url.toString(), "_blank", "noopener");
+        statusNode.textContent = "Opened supported site in a new tab with wallet-connection parameters.";
+      } catch (error) {
+        statusNode.textContent = error.message;
+      }
+    });
+
     document.getElementById("swapped-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const key = document.getElementById("swapped-key").value.trim();
-      const wallet = document.getElementById("swapped-wallet").value.trim();
-      const swappedStatus = document.getElementById("swapped-status");
-      if (!key) {
-        swappedStatus.textContent = "Enter a Swapped.com publishable API key.";
-        return;
-      }
-      if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
-        swappedStatus.textContent = "Enter a valid EVM wallet address.";
-        return;
-      }
-      const url = new URL("https://widget.swapped.com/");
-      url.searchParams.set("apiKey", key);
-      url.searchParams.set("currencyCode", document.getElementById("currency").value.trim() || "USDC_BASE");
-      url.searchParams.set("walletAddress", wallet);
-      url.searchParams.set("baseCurrencyCode", document.getElementById("fiat").value);
-      const frame = document.getElementById("swapped-frame");
-      frame.src = url.toString();
-      frame.hidden = false;
-      swappedStatus.textContent = "Swapped.com widget requested. Review provider, quote, network, recipient, fees, and wallet prompts before approval.";
+      event.preventEvent();
     });
   </script>
 </body>
