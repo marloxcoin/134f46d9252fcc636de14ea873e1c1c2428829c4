@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: marloxcoin-134f46d9-site
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

@@ -2,6 +2,12 @@
 
 A standalone, zero-dependency embeddable payment widget, `<metamask-pay-widget>`, that sends ETH or ERC-20 (USDC by default) payments through the visitor's MetaMask wallet. An optional companion MetaMask Snap can ask the user to confirm the payment details before the transaction is sent.
 
+## Render deployment
+
+The root `render.yaml` describes the static frontend. The backend is in the private [`stripe-backend`](https://github.com/marloxcoin/stripe-backend) repository, which has its own Render Blueprint for the root FastAPI app. Create each Blueprint in Render, then set the backend URL in the frontend's Backend URL field if Render assigns a different service domain.
+
+The frontend defaults to `https://marloxcoin-134f46d9-api.onrender.com`. The backend Blueprint requests Stripe, Privy, and Bridge credentials through Render's environment-variable prompts; never put those secrets in this repository. The backend API is unauthenticated, so anyone can call configured operations directly.
+
 No private keys, API keys, or secrets are used or stored by the widget. The receiving address is set by the embedding page.
 
 ## Files

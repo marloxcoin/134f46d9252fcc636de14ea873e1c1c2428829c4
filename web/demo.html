@@ -2066,7 +2066,7 @@
     })();
   </script>
 <!-- BEGIN stripe-privy-bridge-stack -->
-<section id="stripe-privy-bridge-stack" aria-labelledby="spb-title" data-backend-url="http://127.0.0.1:8088">
+<section id="stripe-privy-bridge-stack" aria-labelledby="spb-title" data-backend-url="https://marloxcoin-134f46d9-api.onrender.com">
   <style>
     #stripe-privy-bridge-stack { max-width: 1100px; margin: 28px auto 40px; padding: 18px 16px; border: 1px solid #2a2f3a; border-radius: 14px; background: #0b0d12; color: #e6e8ee; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color-scheme: dark; box-sizing: border-box; }
     #stripe-privy-bridge-stack *, #stripe-privy-bridge-stack *::before, #stripe-privy-bridge-stack *::after { box-sizing: border-box; }
@@ -2099,14 +2099,14 @@
   </style>
 
   <h2 id="spb-title">Stripe Checkout, Stablecoins, Privy &amp; Bridge</h2>
-  <p class="spb-muted">Live Stripe payment links, the local Stripe Checkout Elements page (night mode), Stripe stablecoin payments, Privy wallet infrastructure, and Bridge orchestration and issuance. These panels talk to the local Stripe backend and never store secret keys in this page.</p>
+  <p class="spb-muted">Live Stripe payment links, the Render-hosted Stripe Checkout Elements page (night mode), Stripe stablecoin payments, Privy wallet infrastructure, and Bridge orchestration and issuance. These panels talk to the Render backend and never store secret keys in this page.</p>
 
   <div class="spb-card" id="spb-backend-card">
-    <h3>Local backend</h3>
+    <h3>Render backend</h3>
     <div class="spb-grid">
       <div>
         <label for="spb-backend">Backend URL</label>
-        <input id="spb-backend" type="url" inputmode="url" spellcheck="false" autocomplete="off" value="http://127.0.0.1:8088">
+        <input id="spb-backend" type="url" inputmode="url" spellcheck="false" autocomplete="off" value="https://marloxcoin-134f46d9-api.onrender.com">
       </div>
     </div>
     <div class="spb-row">
@@ -2124,11 +2124,11 @@
     </div>
     <p class="spb-muted">The $10,000 link accepts Card, Link, Cash App Pay, Amazon Pay, and Crypto (USDC). The $15,000 link accepts Card, Link, Cash App Pay, and Amazon Pay. A completed live payment appears in the Stripe Dashboard.</p>
     <div class="spb-row">
-      <a class="spb-btn" id="spb-open-checkout" href="http://127.0.0.1:8088/checkout" target="_blank" rel="noopener noreferrer">Open local Checkout Elements (night)</a>
+      <a class="spb-btn" id="spb-open-checkout" href="https://marloxcoin-134f46d9-api.onrender.com/checkout" target="_blank" rel="noopener noreferrer">Open Checkout Elements (night)</a>
       <button type="button" id="spb-embed-checkout">Embed Checkout Elements below</button>
       <button type="button" id="spb-hide-checkout" hidden>Hide embed</button>
-      <a class="spb-btn" id="spb-open-embedded" href="http://127.0.0.1:8088/checkout/embedded" target="_blank" rel="noopener noreferrer">Open embedded checkout page</a>
-      <a class="spb-btn" id="spb-open-stablecoins" href="http://127.0.0.1:8088/stablecoins" target="_blank" rel="noopener noreferrer">Open Stablecoins page</a>
+      <a class="spb-btn" id="spb-open-embedded" href="https://marloxcoin-134f46d9-api.onrender.com/checkout/embedded" target="_blank" rel="noopener noreferrer">Open embedded checkout page</a>
+      <a class="spb-btn" id="spb-open-stablecoins" href="https://marloxcoin-134f46d9-api.onrender.com/stablecoins" target="_blank" rel="noopener noreferrer">Open Stablecoins page</a>
       <a class="spb-btn" href="https://docs.stripe.com/stablecoins" target="_blank" rel="noopener noreferrer">Stripe Stablecoins docs</a>
     </div>
     <p class="spb-muted">Checkout Elements uses <code>ui_mode: "elements"</code> with the <code>night</code> appearance. The page creates its session through <code>POST /api/checkout/elements-session</code>, collects email and payment details, confirms with <code>checkout.loadActions()</code> and <code>actions.confirm()</code>, and returns to <code>/done</code>.</p>
@@ -2154,11 +2154,11 @@
 
   <div class="spb-card" id="spb-privy-card">
     <h3>Privy wallet infrastructure</h3>
-    <p class="spb-muted">Embedded and server-controlled wallets on Ethereum, Solana, Tempo, and Base, plus external wallets such as MetaMask and Phantom. Credentials stay on the local backend (<code>PRIVY_APP_ID</code> and <code>PRIVY_APP_SECRET</code>).</p>
+    <p class="spb-muted">Embedded and server-controlled wallets on Ethereum, Solana, Tempo, and Base, plus external wallets such as MetaMask and Phantom. Credentials stay on the Render backend (<code>PRIVY_APP_ID</code> and <code>PRIVY_APP_SECRET</code>).</p>
     <div class="spb-row">
       <button type="button" id="spb-privy-refresh">Refresh Privy status</button>
       <button type="button" id="spb-privy-list">List server wallets</button>
-      <a class="spb-btn" id="spb-open-privy" href="http://127.0.0.1:8088/privy" target="_blank" rel="noopener noreferrer">Open Privy page</a>
+      <a class="spb-btn" id="spb-open-privy" href="https://marloxcoin-134f46d9-api.onrender.com/privy" target="_blank" rel="noopener noreferrer">Open Privy page</a>
       <a class="spb-btn" href="https://docs.privy.io/" target="_blank" rel="noopener noreferrer">Privy docs</a>
     </div>
     <div class="spb-grid">
@@ -2179,7 +2179,7 @@
 
   <div class="spb-card" id="spb-bridge-card">
     <h3>Bridge &amp; Bridge Issuance</h3>
-    <p class="spb-muted">Bridge orchestrates stablecoin movement: custodial wallets, transfers between fiat rails and stablecoins, virtual accounts, liquidation addresses, and external accounts. Bridge Issuance lets an approved issuer mint and burn its own stablecoin against reserves. The Bridge API key stays on the local backend (<code>BRIDGE_API_KEY</code>).</p>
+    <p class="spb-muted">Bridge orchestrates stablecoin movement: custodial wallets, transfers between fiat rails and stablecoins, virtual accounts, liquidation addresses, and external accounts. Bridge Issuance lets an approved issuer mint and burn its own stablecoin against reserves. The Bridge API key stays on the Render backend (<code>BRIDGE_API_KEY</code>).</p>
     <ul class="spb-muted">
       <li>Wallets: list Bridge wallets and balances.</li>
       <li>Transfers: move funds between wallets, external accounts, and supported chains.</li>
@@ -2190,7 +2190,7 @@
       <button type="button" id="spb-bridge-wallets">List Bridge wallets</button>
       <button type="button" id="spb-bridge-transfers">List transfers</button>
       <button type="button" id="spb-bridge-issuance">Issuance overview</button>
-      <a class="spb-btn" id="spb-open-bridge" href="http://127.0.0.1:8088/bridge" target="_blank" rel="noopener noreferrer">Open Bridge page</a>
+      <a class="spb-btn" id="spb-open-bridge" href="https://marloxcoin-134f46d9-api.onrender.com/bridge" target="_blank" rel="noopener noreferrer">Open Bridge page</a>
       <a class="spb-btn" href="https://apidocs.bridge.xyz/platform/issuance/overview" target="_blank" rel="noopener noreferrer">Bridge Issuance docs</a>
     </div>
     <p class="spb-status" id="spb-bridge-status" role="status">Not checked yet.</p>
@@ -2203,7 +2203,7 @@
     var root = document.getElementById("stripe-privy-bridge-stack");
     if (!root || root.getAttribute("data-spb-bound") === "1") return;
     root.setAttribute("data-spb-bound", "1");
-    var DEFAULT_BACKEND = "http://127.0.0.1:8088";
+    var DEFAULT_BACKEND = "https://marloxcoin-134f46d9-api.onrender.com";
     var STORE_KEY = "spbBackendUrl";
     var lastSessionId = null;
 
@@ -2324,11 +2324,11 @@
       return /not configured|unconfigured|missing/i.test(errorText(r));
     }
     function networkHint() {
-      var hint = "Could not reach the local backend at " + backend + ".";
+      var hint = "Could not reach the backend at " + backend + ".";
       if (window.location.protocol === "file:") {
         hint += " If the backend is running, the browser may block requests from a page opened as a file. Open this widget from a local web server, or use the Open buttons above, which load the backend pages directly.";
       } else {
-        hint += " Start the local Stripe backend, or check the Backend URL. If the backend is running, the browser may be blocking cross-origin requests from this page because the backend does not send CORS headers; serving this widget from the backend itself avoids that.";
+        hint += " Check that the Render service is running and that this page's origin is listed in FRONTEND_ORIGINS.";
       }
       return hint;
     }
@@ -2405,7 +2405,7 @@
         return false;
       }
       if (isUnconfigured(r)) {
-        setStatus(statusId, name + " is not configured on the local backend yet. " + setupHint + (errorText(r) ? " (" + errorText(r) + ")" : ""), "warn");
+        setStatus(statusId, name + " is not configured on the Render backend yet. " + setupHint + (errorText(r) ? " (" + errorText(r) + ")" : ""), "warn");
         return false;
       }
       if (!r.ok) {
@@ -2415,7 +2415,7 @@
       return true;
     }
 
-    var PRIVY_HINT = "Set PRIVY_APP_ID and PRIVY_APP_SECRET in the local backend environment, then refresh.";
+    var PRIVY_HINT = "Set PRIVY_APP_ID and PRIVY_APP_SECRET in the Render backend environment, then refresh.";
     function loadPrivy() {
       return request("/api/privy/config").then(function (r) {
         if (r.ok && r.data) {
@@ -2423,8 +2423,8 @@
           showJson("spb-privy-out", d);
           var chains = Array.isArray(d.supported_chains) ? " Chains: " + d.supported_chains.join(", ") + "." : "";
           var ext = Array.isArray(d.external_wallets) ? " External wallets: " + d.external_wallets.join(", ") + "." : "";
-          if (d.configured === false) setStatus("spb-privy-status", "Privy configuration loaded, but Privy is not configured on the local backend yet. " + PRIVY_HINT + chains + ext, "warn");
-          else setStatus("spb-privy-status", "Privy is configured on the local backend." + chains + ext, "ok");
+          if (d.configured === false) setStatus("spb-privy-status", "Privy configuration loaded, but Privy is not configured on the Render backend yet. " + PRIVY_HINT + chains + ext, "warn");
+          else setStatus("spb-privy-status", "Privy is configured on the Render backend." + chains + ext, "ok");
           return;
         }
         if (!describeService("Privy", r, PRIVY_HINT, "spb-privy-status")) { if (r.data) showJson("spb-privy-out", r.data); return; }
@@ -2450,15 +2450,15 @@
       });
     }
 
-    var BRIDGE_HINT = "Set BRIDGE_API_KEY in the local backend environment, then refresh.";
+    var BRIDGE_HINT = "Set BRIDGE_API_KEY in the Render backend environment, then refresh.";
     function loadBridge() {
       return request("/api/bridge/config").then(function (r) {
         if (r.ok && r.data) {
           var d = r.data;
           showJson("spb-bridge-out", d);
           var caps = d.issuance && Array.isArray(d.issuance.capabilities) ? " Issuance capabilities: " + d.issuance.capabilities.join(", ") + "." : "";
-          if (d.configured === false) setStatus("spb-bridge-status", "Bridge configuration loaded, but Bridge is not configured on the local backend yet. " + BRIDGE_HINT + caps, "warn");
-          else setStatus("spb-bridge-status", "Bridge is configured on the local backend." + caps, "ok");
+          if (d.configured === false) setStatus("spb-bridge-status", "Bridge configuration loaded, but Bridge is not configured on the Render backend yet. " + BRIDGE_HINT + caps, "warn");
+          else setStatus("spb-bridge-status", "Bridge is configured on the Render backend." + caps, "ok");
           return;
         }
         if (!describeService("Bridge", r, BRIDGE_HINT, "spb-bridge-status")) { if (r.data) showJson("spb-bridge-out", r.data); return; }
@@ -2472,7 +2472,7 @@
           if (r.status === 404 && i < paths.length - 1 && !isUnconfigured(r)) { i++; return next(); }
           if (r.ok && r.data && paths[i] === "/api/bridge/issuance") {
             showJson("spb-bridge-out", r.data);
-            if (r.data.configured === false) setStatus("spb-bridge-status", "Bridge issuance overview loaded. Bridge is not configured on the local backend yet. " + BRIDGE_HINT, "warn");
+            if (r.data.configured === false) setStatus("spb-bridge-status", "Bridge issuance overview loaded. Bridge is not configured on the Render backend yet. " + BRIDGE_HINT, "warn");
             else setStatus("spb-bridge-status", "Bridge issuance overview loaded.", "ok");
             return;
           }
