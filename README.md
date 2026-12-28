@@ -8,6 +8,8 @@ The root `render.yaml` describes the static frontend. The backend is in the priv
 
 The frontend defaults to `https://marloxcoin-134f46d9-api.onrender.com`. The backend Blueprint requests Stripe, Privy, and Bridge credentials through Render's environment-variable prompts; never put those secrets in this repository. The backend API is unauthenticated, so anyone can call configured operations directly.
 
+After both Render services are deployed and the backend keys are set, use **Verify API keys (read-only)** on the site to validate configured provider credentials without creating a payment. A real charge occurs only when a customer completes checkout.
+
 No private keys, API keys, or secrets are used or stored by the widget. The receiving address is set by the embedding page.
 
 ## Files

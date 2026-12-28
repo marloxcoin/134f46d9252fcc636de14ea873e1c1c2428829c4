@@ -4120,8 +4120,10 @@
     <div class="spb-row">
       <button type="button" id="spb-refresh" class="spb-primary">Refresh all statuses</button>
       <button type="button" id="spb-backend-save">Use this backend</button>
+      <button type="button" id="spb-verify-keys">Verify API keys (read-only)</button>
     </div>
     <p class="spb-status" id="spb-backend-status" role="status">Not checked yet.</p>
+    <p class="spb-status" id="spb-key-status" role="status">API keys not checked yet. Verification makes read-only provider requests.</p>
   </div>
 
   <div class="spb-card" id="spb-stripe-card">
@@ -4378,6 +4380,29 @@
       });
     }
 
+    function verifyKeys() {
+      setStatus("spb-key-status", "Verifying configured API keys with read-only requests...", null);
+      return request("/api/keys/verify").then(function (r) {
+        if (r.network) { setStatus("spb-key-status", networkHint(), "err"); return; }
+        if (!r.ok) {
+          setStatus("spb-key-status", "API key verification failed (HTTP " + r.status + "). " + errorText(r), "err");
+          return;
+        }
+        var d = r.data || {};
+        var statuses = [
+          "Stripe secret: " + (d.stripe_secret_key || "unknown"),
+          "Stripe publishable: " + (d.stripe_publishable_key || "unknown"),
+          "Privy: " + (d.privy || "unknown"),
+          "Bridge: " + (d.bridge || "unknown")
+        ];
+        var allValid = d.stripe_secret_key === "valid" &&
+          d.stripe_publishable_key === "configured" &&
+          (d.privy === "valid" || d.privy === "not_configured") &&
+          (d.bridge === "valid" || d.bridge === "not_configured");
+        setStatus("spb-key-status", statuses.join(" · "), allValid ? "ok" : "warn");
+      });
+    }
+
     function createSession() {
       setStatus("spb-stripe-status", "Creating a Checkout Elements session...", null);
       return request("/api/checkout/elements-session", { method: "POST", body: { use_default_price: true } }).then(function (r) {
@@ -4499,6 +4524,7 @@
     function bind() {
       applyBackendLinks();
       $("spb-refresh").addEventListener("click", refreshAll);
+      $("spb-verify-keys").addEventListener("click", verifyKeys);
       $("spb-backend-save").addEventListener("click", function () {
         var n = normalizeBase($("spb-backend").value);
         if (!n) { setStatus("spb-backend-status", "Enter a backend URL that starts with http:// or https://.", "warn"); return; }
