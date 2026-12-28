@@ -142,8 +142,8 @@
           import("https://esm.sh/react-dom@18.3.1/client"),
           import("https://esm.sh/thirdweb@5"),
           import("https://esm.sh/thirdweb@5/chains"),
-          import("https://esm.sh/thirdweb@5/react?external=react,react-dom"),
-          import("https://esm.sh/thirdweb@5/utils")
+          import("https://esm.sh/thirdweb@5/utils"),
+          import("https://esm.sh/thirdweb@5/react?external=react,react-dom")
         ]);
         const client = sdk.createThirdwebClient({ clientId });
         const transaction = sdk.prepareTransaction({
@@ -210,7 +210,27 @@
     });
 
     document.getElementById("swapped-form").addEventListener("submit", (event) => {
-      event.preventEvent();
+      event.preventDefault();
+      const key = document.getElementById("swapped-key").value.trim();
+      const wallet = document.getElementById("swapped-wallet").value.trim();
+      const statusNode = document.getElementById("swapped-status");
+      if (!key) {
+        statusNode.textContent = "Enter a Swapped.com publishable API key.";
+        return;
+      }
+      if (!/^0x[0-9a-fA-F]{40}$/.test(wallet)) {
+        statusNode.textContent = "Enter a valid EVM wallet address.";
+        return;
+      }
+      const url = new URL("https://widget.swapped.com/");
+      url.searchParams.set("apiKey", key);
+      url.searchParams.set("currencyCode", document.getElementById("currency").value.trim() || "USDC_BASE");
+      url.searchParams.set("walletAddress", wallet);
+      url.searchParams.set("baseCurrencyCode", document.getElementById("fiat").value);
+      const frame = document.getElementById("swapped-frame");
+      frame.src = url.toString();
+      frame.hidden = false;
+      statusNode.textContent = "Swapped.com widget requested. Review provider, quote, network, recipient, fees, and wallet prompts before approval.";
     });
   </script>
 </body>
